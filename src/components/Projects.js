@@ -1,249 +1,270 @@
 import '../static/styles.min.css';
+
+const OPEN_SOURCE_HIGHLIGHTS = [
+    {
+        title: 'AWS Powertools for Lambda (Python) — Stdlib Multipart Parser Migration',
+        status: 'Open · CI Green + SonarQube Passed',
+        stack: 'Python · HTTP / MIME · AWS Lambda',
+        desc: 'Replaced a high-complexity (C16 → A2) custom multipart/form-data parser in OpenAPI validation middleware with lazily imported stdlib email.parser.BytesParser and debug-mode shadow validation against the legacy parser.',
+        link: 'https://github.com/aws-powertools/powertools-lambda-python/pull/9157',
+        linkText: 'PR #9157',
+    },
+    {
+        title: 'Apple Pkl — Unicode White_Space Runtime Fix in String.trim()',
+        status: 'Open',
+        stack: 'Java · Language Runtime / Stdlib',
+        desc: 'Fixed Pkl stdlib String.trim() mismatch where Java String.strip() skipped Unicode NBSP/NEL characters and trimmed ASCII control separators. Switched to StringUtils.trim() with 1,088 snippet tests verified.',
+        link: 'https://github.com/apple/pkl/pull/2100',
+        linkText: 'PR #2100',
+    },
+    {
+        title: 'NVIDIA garak — Crash-Safe Atomic Plugin Cache Rebuild & Recovery',
+        status: 'Open · DCO Passed',
+        stack: 'Python · Systems / Concurrency',
+        desc: 'Eliminated in-place file truncation races in PluginCache._build_plugin_cache() using sibling temp files + os.replace() and added automatic startup recovery from corrupt or truncated user cache files.',
+        link: 'https://github.com/NVIDIA/garak/pull/2830',
+        linkText: 'PR #2830',
+    },
+    {
+        title: 'Jenkins Plugin Modernizer Tool — 6 Merged PRs (OpenRewrite AST & Build)',
+        status: 'Merged (6 PRs)',
+        stack: 'Java · OpenRewrite AST · Maven',
+        desc: 'Fixed metadata state leakage across multi-module aggregator POMs (#2542), YAML AST edits and Dependabot detection (#2504), ChartUtil bytecode/AST detection (#2492), dry-run opt-out fetching (#2242), and stderr logging (#2244).',
+        link: 'https://github.com/jenkins-infra/plugin-modernizer-tool/pull/2542',
+        linkText: 'Latest Merged PR #2542',
+    },
+    {
+        title: 'Apache Fineract & Back-Office UI — Banking Precision & Transfer Fixes',
+        status: 'Merged (3 UI PRs) · 2 Core Java PRs Reviewed LGTM',
+        stack: 'Java · Spring Boot · Angular',
+        desc: 'Fixed BigDecimal vs float precision bug allowing excess active-loan refunds (FINERACT-3697 / #7646), fromOfficeId transfer template propagation (FINERACT-3806 / #7655), plus 3 merged UI fixes for timezone dates, paging, and client search.',
+        link: 'https://github.com/apache/fineract/pull/7646',
+        linkText: 'PR #7646',
+    },
+    {
+        title: 'Apache Dubbo, NullAway & Log4j2 — Core Java Systems Fixes',
+        status: 'Approved (Dubbo #16858) · Open (NullAway, Log4j2)',
+        stack: 'Java · Distributed RPC · Static Analysis',
+        desc: 'Fixed adaptive load-balancer in-flight counter drift after retries in Apache Dubbo (#16858, PMC-approved), wildcard lambda receiver crash in Uber/Apache NullAway (#2298), and stale event text on null messages in Log4j2 (#4614).',
+        link: 'https://github.com/apache/dubbo/pull/16858',
+        linkText: 'Dubbo PR #16858',
+    },
+    {
+        title: 'Appium Android — Monorepo Coverage Pipeline & Device Network Fixes',
+        status: 'Merged (2 PRs) · CI Coverage PR #316 Open',
+        stack: 'TypeScript · Java / Android · Gradle / JaCoCo',
+        desc: 'Merged Wi-Fi & mobile data state fixes in driver-lib (#262, #301) and built zero-dependency TypeScript (node --experimental-test-coverage) + Java/Robolectric (JaCoCo) CI coverage reporting (#316).',
+        link: 'https://github.com/appium/appium-android/pull/316',
+        linkText: 'PR #316',
+    },
+    {
+        title: 'Mifos Web App & OpenELIS Global — 12+ Merged / Approved PRs',
+        status: '9 Merged + 1 Approved (Mifos) · 3 Merged + 2 Approved (OpenELIS)',
+        stack: 'Java · Spring · Angular · Playwright',
+        desc: 'Delivered banking UI bug fixes, Playwright E2E coverage, and backend reporting/scoping fixes including TAT sorting & lab-section access enforcement in OpenELIS Global (#5957, #5959) and deposit workflows in Mifos (#4961, #4962, #5010).',
+        link: 'https://github.com/openMF/web-app/pull/5010',
+        linkText: 'Mifos PR #5010',
+    },
+];
+
 function Projects() {
     return (
         <>
-            <main class="container is-max-desktop" style={{padding: 1 + 'rem'}}>
-                <h2 class="title is-2">Projects!📈</h2>
-                <hr/>
-                <h3 class="title is-3">Machine Learning Projects</h3>
-                <div class="section">
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="https://crop-recommandation-system.onrender.com/">Crop Recommandation System</a></h4>
-                        
-                            <p>This project implements a machine learning-based Crop Recommendation System that provides tailored crop suggestions to farmers based on various environmental and soil conditions. By analyzing historical data and utilizing predictive models, the system aims to optimize crop yields and enhance agricultural profitability.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/Crop-Recommandation-System">
-                                            Github
-                                        </a></p>
-                                <p><a target="_blank" rel="noreferrer noopener" href="https://crop-recommandation-system.onrender.com/">
-                                            Demo Link
-                                        </a></p>
+            <main className="container is-max-desktop" style={{ padding: '1rem' }}>
+                <h2 className="title is-2">Open-Source &amp; Projects 📈</h2>
+                <hr />
+
+                <h3 className="title is-3">Open-Source Contributions (28+ Merged PRs)</h3>
+                <div className="section" style={{ paddingTop: '1rem', paddingBottom: '1.5rem' }}>
+                    {OPEN_SOURCE_HIGHLIGHTS.map((item) => (
+                        <div className="box" key={item.link}>
+                            <h4 className="title is-4">
+                                <a target="_blank" rel="noreferrer noopener" href={item.link}>
+                                    {item.title}
+                                </a>
+                            </h4>
+                            <p style={{ marginBottom: '0.5rem' }}>
+                                <strong>{item.status}</strong> · <em>{item.stack}</em>
+                            </p>
+                            <p>{item.desc}</p>
+                            <br />
+                            <p>
+                                <a target="_blank" rel="noreferrer noopener" href={item.link}>
+                                    View on GitHub ({item.linkText}) →
+                                </a>
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                <h3 className="title is-3">Production &amp; Systems Projects</h3>
+                <div className="section" style={{ paddingTop: '1rem', paddingBottom: '1.5rem' }}>
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://dienstservices.com">
+                                DienstServices — CCTV &amp; Fire-Safety Service Platform
+                            </a>
+                        </h4>
+                        <p>
+                            Live production business platform built with Next.js 16, PHP + MySQL REST backend,
+                            installable admin dashboard, Capacitor Android app, and automated WhatsApp Cloud API lead workflows.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li style={{ marginRight: '25px' }}>
+                                <a target="_blank" rel="noreferrer noopener" href="https://dienstservices.com">
+                                    Live Site
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="https://netflix-stock-prediction.onrender.com/">Netflix Stock Preduction</a></h4>
-                        
-                            <p>predicting Netflix stock prices. It allows users to input various stock-related parameters such as open, high, low, adjusted close, volume, year, month, and day. After entering the details, users can click on "Get Prediction" to obtain a forecast for Netflix's stock performance based on the provided data.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/Netflix-Stock-Prediction">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="https://netflix-stock-prediction.onrender.com/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://route-optimization-system-ten.vercel.app/">
+                                Graph Route Optimization System
+                            </a>
+                        </h4>
+                        <p>
+                            Full-stack delivery route optimizer with a Java/Spring Boot backend running Dijkstra's shortest
+                            path and Kruskal's MST (Union-Find) paired with a React + D3.js interactive graph visualizer.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li style={{ marginRight: '25px' }}>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/route-optimization-system">
+                                    GitHub
+                                </a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://route-optimization-system-ten.vercel.app/">
+                                    Live Demo
+                                </a>
+                            </li>
+                        </ul>
                     </div>
 
-                    
-                </div>
-                <h3 class="title is-3">Deep Learning Projects</h3>
-                <div class="section">
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Object Detection</a></h4>
-                        
-                            <p>Object detection is a core task in computer vision, aiming to identify and locate objects within images or video frames. The goal is not just to classify objects, but to draw bounding boxes around each detected object, providing both the object category and its precise location.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://smart-autocomplete-search.vercel.app/">
+                                Smart Autocomplete Search Engine
+                            </a>
+                        </h4>
+                        <p>
+                            Custom Trie + MinHeap Top-K ranking engine with frequency-boosted learning and edit-distance-1
+                            typo tolerance, served by a Java backend and debounced React UI.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li style={{ marginRight: '25px' }}>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/smart-autocomplete-search">
+                                    GitHub
+                                </a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://smart-autocomplete-search.vercel.app/">
+                                    Live Demo
+                                </a>
+                            </li>
+                        </ul>
                     </div>
 
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Generate Human Faces Using GANs</a></h4>
-                        
-                            <p>The Generate Human Faces Using GANs project involves utilizing Generative Adversarial Networks (GANs) to create realistic human faces from random noise. GANs consist of two neural networks: a Generator that creates fake images and a Discriminator that distinguishes between real and generated images. The goal is for the Generator to become so effective that the Discriminator can no longer tell the difference between real and generated faces.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://pathfinding-visualizer-beta-peach.vercel.app/">
+                                Pathfinding Visualizer
+                            </a>
+                        </h4>
+                        <p>
+                            Interactive grid visualizer comparing BFS, DFS, Dijkstra, and A* with wall drawing and
+                            Recursive Division maze generation in React.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li style={{ marginRight: '25px' }}>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/pathfinding-visualizer">
+                                    GitHub
+                                </a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://pathfinding-visualizer-beta-peach.vercel.app/">
+                                    Live Demo
+                                </a>
+                            </li>
+                        </ul>
                     </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Spelling &amp; Grammer Checker Using Streamlit</a></h4>
-                        
-                            <p>The Spelling &amp; Grammar Checker using Streamlit** allows users to input text and get real-time suggestions for spelling and grammar corrections. It integrates language processing models like TextBlob or GingerIt to analyze the text. Streamlit provides a simple, interactive interface for users to input, check, and receive feedback on their writing, making it an accessible web-based tool.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Document Summaraiser Using Streamlit</a></h4>
-                        
-                            <p>The Document Summarizer using Streamlit enables users to upload text documents and receive concise summaries. By leveraging NLP models like spaCy or Transformers, the tool extracts key information and condenses content. Streamlit offers an interactive interface, allowing for easy document uploads and quick, user-friendly summaries.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Youtube Video Summarizer Using Streamlit</a></h4>
-                        
-                            <p>The YouTube Video Summarizer using Streamlit extracts and summarizes key points from YouTube videos. By leveraging the YouTube API to fetch transcripts and NLP models like BERT or Transformers, the tool provides concise text summaries. Streamlit offers a user-friendly interface for inputting video URLs and viewing summaries instantly.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Fastest AI ChatBot Using GROQ</a></h4>
-                        
-                            <p>The **Fastest AI ChatBot** using **GROQ** leverages GROQ's ultra-fast, specialized AI processors to deliver rapid conversational responses. By integrating powerful NLP models with GROQ hardware, the chatbot achieves low-latency, high-performance interactions. This project focuses on speed and efficiency, offering a seamless, real-time conversational experience in applications like customer support.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                </div>
-                <h3 class="title is-3">Full Stack Projects</h3>
-                <div class="section">
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">QR Code Generator</a></h4>
-                        
-                            <p>The **QR Code Generator** project utilizes **HTML**, **CSS**, and **JavaScript** to create dynamic, customizable QR codes. Users can input text or URLs, and the tool generates corresponding QR codes in real-time, making it useful for sharing links, contact info, or promotions.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Ecommerce website using Django</a></h4>
-                        
-                            <p>The **Ecommerce Website** project using **Django** and **React** involves creating a dynamic online store with a React frontend and a Django backend. React handles the user interface and interactive elements, while Django manages backend operations like product management, user authentication, and order processing. The project ensures a responsive, efficient, and scalable shopping experience.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="/">Weather App Website Using Django</a></h4>
-                        
-                            <p>The **Weather App** website using **Django** provides real-time weather updates. Users enter their location to receive current weather conditions and forecasts. Django handles backend data retrieval from weather APIs, while the frontend, built with **HTML**, **CSS**, and **JavaScript**, displays the information in a user-friendly format.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div>
-
-                    
-                        
-                    <div class="box">
-                        <h4 class="title is-4"><a target="_blank" rel="noreferrer noopener" href="https://navaneeth777.github.io/Code-Pen/">Code Pen Using Html &amp; CSS</a></h4>
-                        
-                            <p>The Code Pen project uses HTML and CSS to create and showcase interactive web designs and front-end experiments.</p>
-                            <br/>
-                        
-                        <br/>
-                        <ul style={{display: 'flex'}}>
-                                <p style={{marginRight: 25 + 'px'}}><a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/Code-Pen">
-                                            Github
-                                        </a></p>
-                                        <p><a target="_blank" rel="noreferrer noopener" href="/">
-                                            Demo Link
-                                        </a></p>
-                            </ul>
-                    </div> 
                 </div>
 
+                <h3 className="title is-3">Machine Learning &amp; AI Projects</h3>
+                <div className="section" style={{ paddingTop: '1rem' }}>
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/GPU-Accelerated-Machine-Learning-Inference-HPC-">
+                                GPU-Accelerated ML Inference (HPC)
+                            </a>
+                        </h4>
+                        <p>
+                            High-performance computing benchmarks exploring GPU-accelerated machine learning inference
+                            pipelines and throughput optimization.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/GPU-Accelerated-Machine-Learning-Inference-HPC-">
+                                    GitHub
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/News-Research-Tool-LLM">
+                                News Research Tool (LLM)
+                            </a>
+                        </h4>
+                        <p>
+                            LLM-powered research tool for ingesting news articles, indexing embeddings, and answering
+                            grounded questions with source citations.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777/News-Research-Tool-LLM">
+                                    GitHub
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className="box">
+                        <h4 className="title is-4">
+                            <a target="_blank" rel="noreferrer noopener" href="https://crop-recommandation-system.onrender.com/">
+                                Crop Recommendation System
+                            </a>
+                        </h4>
+                        <p>
+                            Random Forest classifier recommending optimal crops from soil NPK, temperature, pH, and
+                            rainfall inputs, deployed as a Flask web API.
+                        </p>
+                        <br />
+                        <ul style={{ display: 'flex' }}>
+                            <li style={{ marginRight: '25px' }}>
+                                <a target="_blank" rel="noreferrer noopener" href="https://github.com/NavAneEth777">
+                                    GitHub
+                                </a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noreferrer noopener" href="https://crop-recommandation-system.onrender.com/">
+                                    Demo Link
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </main>
         </>
     );
 }
+
 export default Projects;

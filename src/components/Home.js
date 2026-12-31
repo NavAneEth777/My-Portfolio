@@ -1,23 +1,41 @@
 import '../static/styles.min.css';
 import '../static/styles.scss';
+import { Link } from 'react-router-dom';
+
 function Home() {
-    return(
+    return (
         <>
-            <main class="container is-max-desktop" style={{padding: 1 + 'rem'}}>
-                <div class="columns">
-                    <div class="column">
-                        <img src="https://img.freepik.com/premium-photo/3d-render-cartoon-like-man-working-with-laptop_332133-4909.jpg" alt="Nav Headshot"/>
+            <main className="container is-max-desktop" style={{ padding: '1rem' }}>
+                <div className="columns">
+                    <div className="column">
+                        <img
+                            src="https://img.freepik.com/premium-photo/3d-render-cartoon-like-man-working-with-laptop_332133-4909.jpg"
+                            alt="Navaneeth Alluri"
+                        />
                     </div>
-                    <div class="column is-flex is-flex-direction-column is-justify-content-flex-end">
-                        <h3 class="title is-3">Namasthe!👋</h3>
+                    <div className="column is-flex is-flex-direction-column is-justify-content-flex-end">
+                        <h3 className="title is-3">Namasthe! 👋</h3>
                         <div>
                             <p>
-                                I'm<strong> Navaneeth Alluri</strong>, a software engineer and a passionate learner. I have a strong
-                                interest in <strong>software development</strong> and <strong>computer science</strong>.
+                                I'm <strong>Alluri Navaneeth</strong>, a final-year B.Tech CSE (Data Science) student at{' '}
+                                <strong>SR University</strong> (CGPA <strong>8.78</strong>, Class of 2027),{' '}
+                                <strong>SDET Intern at GoComet</strong>, and founder of{' '}
+                                <a target="_blank" rel="noreferrer noopener" href="https://dienstservices.com">
+                                    <strong>DienstServices</strong>
+                                </a>.
                             </p>
-                            <br/>
+                            <br />
                             <p>
-                                I love <strong>learning</strong>, <strong>collaborating</strong>, and building software that is <strong>strong</strong>, <strong>flexible</strong>, and can grow with future needs.
+                                I build backend systems, developer tools, and test automation in{' '}
+                                <strong>Java, Python, TypeScript, and SQL</strong> — with{' '}
+                                <strong>28+ merged open-source PRs</strong> across{' '}
+                                <strong>Apache, Jenkins, Appium, Mifos, OpenELIS, OpenAPI Generator</strong>, plus active
+                                core backend contributions to{' '}
+                                <strong>AWS Powertools, Apple Pkl, and NVIDIA garak</strong>.
+                            </p>
+                            <br />
+                            <p>
+                                <Link to="/projects"><strong>View Open-Source &amp; Engineering Work →</strong></Link>
                             </p>
                         </div>
                     </div>
@@ -25,6 +43,6 @@ function Home() {
             </main>
         </>
     );
-
 }
+
 export default Home;
