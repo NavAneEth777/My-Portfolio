@@ -2,6 +2,14 @@ import '../static/styles.min.css';
 
 const OPEN_SOURCE_HIGHLIGHTS = [
     {
+        title: 'Apache Iceberg — Immutable TableScan Refinement Fix in RESTTableScan',
+        status: 'Open',
+        stack: 'Java · Distributed Table Format / REST Catalog',
+        desc: 'Fixed a refinement state leak where RESTTableScan.useRef() and useSnapshot() mutated useSnapshotSchema on the parent scan before delegating to super, corrupting parent branch/tag/snapshot scans on failed or chained refinements.',
+        link: 'https://github.com/apache/iceberg/pull/19784',
+        linkText: 'PR #19784',
+    },
+    {
         title: 'AWS Powertools for Lambda (Python) — Stdlib Multipart Parser Migration',
         status: 'Open · CI Green + SonarQube Passed',
         stack: 'Python · HTTP / MIME · AWS Lambda',
