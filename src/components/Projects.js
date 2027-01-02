@@ -2,8 +2,16 @@ import '../static/styles.min.css';
 
 const OPEN_SOURCE_HIGHLIGHTS = [
     {
-        title: 'Apache Iceberg — Immutable TableScan Refinement Fix in RESTTableScan',
+        title: 'Apache Kafka — Exception-Safe Position Validation in Chunked Producer Streams',
         status: 'Open',
+        stack: 'Java · Distributed Streaming / Producer Buffer Pool',
+        desc: 'Fixed ChunkedByteBufferOutputStream.position(int) in Kafka clients so negative positions and closed streams are rejected and out-of-bounds calls fail before mutating chunk buffer positions.',
+        link: 'https://github.com/apache/kafka/pull/24980',
+        linkText: 'PR #24980',
+    },
+    {
+        title: 'Apache Iceberg — Immutable TableScan Refinement Fix in RESTTableScan',
+        status: 'Open · 40/40 CI Green',
         stack: 'Java · Distributed Table Format / REST Catalog',
         desc: 'Fixed a refinement state leak where RESTTableScan.useRef() and useSnapshot() mutated useSnapshotSchema on the parent scan before delegating to super, corrupting parent branch/tag/snapshot scans on failed or chained refinements.',
         link: 'https://github.com/apache/iceberg/pull/19784',
